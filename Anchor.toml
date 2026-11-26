@@ -1,0 +1,13 @@
+[toolchain]
+anchor_version = "0.32.1"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+greenroom = "38i7ZC4XLM8CWaaRfyyBjqRojmwQEwodGDQRcJmrCW7W"
+
+[provider]
+cluster = "devnet"
+wallet = ".keys/host.json"

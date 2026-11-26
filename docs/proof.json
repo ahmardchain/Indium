@@ -1,0 +1,41 @@
+{
+  "status": "verified",
+  "verifiedAt": "2026-11-26T20:40:33.242Z",
+  "programId": "38i7ZC4XLM8CWaaRfyyBjqRojmwQEwodGDQRcJmrCW7W",
+  "set": "H1ki7NzgdJbSM8unx8w2vtCSJYDiwhCLvdn1juchm94s",
+  "tab": "G8efjcf3aSswLpBXSrdwbyBCZmQveBWYpKYz341KbWgv",
+  "publicReceipts": {
+    "whileLive": "empty",
+    "afterClose": "empty"
+  },
+  "outsider": "unauthorized",
+  "privateRead": {
+    "pot": "6000000",
+    "tipCount": 2,
+    "receiptCount": 3,
+    "matchesHost": true
+  },
+  "tipLatenciesMs": [
+    458,
+    492
+  ],
+  "p50TipCommitMs": 475,
+  "refund": "4000000",
+  "payout": "5994000",
+  "transactions": {
+    "stealthSetup": "2Uwv114Zi2wQaC6bbfAwbvjkrp5eDJaziS36bZkZSFPu3mP5g6g41Fe5NhHNvNMSeBvhzDGBQ1SYXhxmxnt4295D",
+    "stealthUpdate": "aHGBmkLz5dZcJW4y9MoQcMY3qdQg6hHm9c4CRnmmHmKFPVQ4ZS12ndVR3hqmEHenxNNbPoknC1GAU3jSD4Hboq7",
+    "create": "33Ls8mDH4vMwe1LUK1VHohckCKNZTZho9mccEQwAx7wgXunBhcxKbK6Ev8qqmrf2UDDuwZRkqrNmPfqHrhQqXDHi",
+    "deposit": "8CAwdK52LtacLXMfMYqBmq6UteXhNrSgp9VrgqiwDHbmuyi4dwUJbW5k6XAdqZqAP1e3wbqXCJuNESLkjqezjq5",
+    "delegation": "JZnQ5g8QP6qEdBD4fwCk5WiJkZfcqbawGroSaDF21wnQkpT1nFPdDvRBAvzh4n3AC9iUGU4cnsASJ4BWaq69g6X",
+    "permissions": "5HxdzdCdN3HY8WAptedDS8i8rBv9qhCahTwHghoYeBXR5WKqPqb2ZqPpZnESQsdMyQb9Kb37rmf9gZ5RDhz61Ytm",
+    "tipOne": "478282txAFiKepATLU334mKtMVwgg2SRjTGaxTjQrM4Vz6WNfBg7LuKbyT566S6NQxd2YUbN3BJH5ncEvRz5fHg",
+    "tipTwo": "5BvVhnqGwXguKDcaCn4ZMCnW66F8jTTGTxxifUBex5hbf3tiMxhMds5YG7gwX1joSu8EexLzzciqR9bZL8sGt3dn",
+    "cover": "32PPKz9C8A172gvLH6XH6KREC8wZFDU7Ah92C2VitdYJbhr8BAptT2wREQAu7LCu6zkmYuH1k6gqKhnjq3QPPmAW",
+    "queueCrank": "2ZnUFjnzJkdxeuGEuSsqHby4PijjWgF98sh9h44fECjQ1Cn884LSq894tYjxjk2xp6fJTihT7y3XW2HY7iGX7jjt",
+    "close": "YtrnX4aBUS1Eigpz83UmxLm3che5u5rEAQ31SThUy2mDm2eAQkAvBGWzh7396dyw28GAqRdzkVYLefYRMJf19qC",
+    "undelegation": "3eGKdBBem9E5gmS4FS1JrTymhdTFp5ovc14hhPGox2HY3CPk2PtGz5q9zziL7CA6HWmpqfqBArxReHp4GZWBmdN",
+    "payout": "2iopVcdEWkUpvNXYPj3vjPkdE8PwKZJLb9s5G8PqyG5aw52d94hUxKyLhhLWHdRMKj2rkSvjXTEQzikxG9diLjjQ",
+    "delivery": "5UriTRb33LiVJivoEQY2KRu8QLMtud8rSJKWWruPDx7MEeVFyRJiMeEwNkChx91b493cPmmuNC27MfxunnQV9tWj"
+  }
+}
