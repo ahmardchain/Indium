@@ -20,8 +20,10 @@ async function saveProof(proof: Proof) {
   await rename(`${proofPath}.tmp`, proofPath);
 }
 
-async function loadWallet(env: string, fallback: string) {
-  const path = process.env[env] ?? fallback;
+async function loadWallet(role: "HOST" | "VIEWER" | "RECIPIENT") {
+  const path = process.env[`INDIUM_${role}_KEYPAIR`]
+    ?? process.env[`GREENROOM_${role}_KEYPAIR`]
+    ?? `.keys/${role.toLowerCase()}.json`;
   const secret = Uint8Array.from(JSON.parse(await readFile(path, "utf8")) as number[]);
   return signer(Keypair.fromSecretKey(secret));
 }
@@ -33,12 +35,12 @@ function signer(key: Keypair) {
 async function main() {
   const base = baseConnection();
   const [host, viewer, recipient] = await Promise.all([
-    loadWallet("GREENROOM_HOST_KEYPAIR", ".keys/host.json"),
-    loadWallet("GREENROOM_VIEWER_KEYPAIR", ".keys/viewer.json"),
-    loadWallet("GREENROOM_RECIPIENT_KEYPAIR", ".keys/recipient.json"),
+    loadWallet("HOST"),
+    loadWallet("VIEWER"),
+    loadWallet("RECIPIENT"),
   ]);
   // Resume only before any spend. Signed deposits are never repeated on a retry.
-  const checkpointPath = process.env.GREENROOM_DEMO_RESUME;
+  const checkpointPath = process.env.INDIUM_DEMO_RESUME ?? process.env.GREENROOM_DEMO_RESUME;
   const checkpoint = checkpointPath
     ? JSON.parse(await readFile(checkpointPath, "utf8")) as Checkpoint
     : undefined;
@@ -127,7 +129,7 @@ async function main() {
   }
   console.log(`Public RPC (live) ${whileLive}\nOutsider TEE unauthorized\nAuthorized TEE ${JSON.stringify(privateRead)}`);
 
-  const localUrl = process.env.GREENROOM_LOCAL_URL;
+  const localUrl = process.env.INDIUM_LOCAL_URL ?? process.env.GREENROOM_LOCAL_URL;
   if (localUrl) {
     const url = new URL(localUrl);
     assert(["localhost", "127.0.0.1", "[::1]"].includes(url.hostname), "The optional relay must be local");
