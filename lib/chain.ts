@@ -174,7 +174,7 @@ export function release(set: PublicKey, state: SetState) {
 
 function checked(info: AccountInfo<Buffer> | null, discriminator: string, size: number) {
   if (!info || info.data.length !== size || info.data.subarray(0, 8).toString("hex") !== discriminator) {
-    throw new Error("Greenroom account data is unavailable");
+    throw new Error("Indium account data is unavailable");
   }
   return info.data;
 }
@@ -204,7 +204,7 @@ export async function readBase(connection: Connection, set: PublicKey) {
   const [setInfo, tabInfo] = await connection.getMultipleAccountsInfo([set, tabAddress(set)]);
   if (!setInfo) return null;
   const delegated = setInfo.owner.equals(DELEGATION_PROGRAM_ID);
-  if (!delegated && !setInfo.owner.equals(PROGRAM)) throw new Error("This address is not a Greenroom set");
+  if (!delegated && !setInfo.owner.equals(PROGRAM)) throw new Error("Enter an Indium set address");
   const state = decodeSet(setInfo);
   if (!setAddress(state.host, state.nonce).equals(set)) throw new Error("Invalid set address");
   return { state, delegated, funded: Boolean(tabInfo && decodeTab(tabInfo).balance > 0n) };

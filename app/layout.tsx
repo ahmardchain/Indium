@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./styles.css";
 
 export const metadata: Metadata = {
-  title: "Greenroom — Private show tabs",
+  title: "Indium — Private show tabs",
   description: "A private tab for live-show tips and cover on Solana devnet.",
 };
 

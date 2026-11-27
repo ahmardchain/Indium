@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 export function Frame({ children, id }: { children: ReactNode; id?: string }) {
   return <>
     <header className="site-header">
-      <Link href="/proof" className="wordmark"><span className="mark" aria-hidden="true" />Greenroom</Link>
-      <nav aria-label="Greenroom">
+      <Link href="/proof" className="wordmark"><span className="mark" aria-hidden="true" />Indium</Link>
+      <nav aria-label="Indium">
         {id && <Link href={`/set/${id}`}>Viewer tab</Link>}
         {id && <Link href={`/host/${id}`}>Host</Link>}
         {id && <Link href={`/overlay/${id}`}>Overlay</Link>}

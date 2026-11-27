@@ -36,7 +36,7 @@ export function useWallet() {
     setError("");
     try {
       const target = provider();
-      if (!target) throw new Error("Open Greenroom in a browser with the Phantom wallet extension");
+      if (!target) throw new Error("Open Indium in a browser with the Phantom wallet extension");
       const { publicKey } = await target.connect();
       setWallet({
         publicKey,

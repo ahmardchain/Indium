@@ -1,8 +1,8 @@
-# Greenroom
+# Indium
 
-**Private Payments hide who; amounts still leak. Greenroom hides how much.**
+**Private Payments hide who. Amounts still leak. Indium hides how much.**
 
-Built for MagicBlock Blitz v10 · Entertainment Finance · Solana devnet. Greenroom uses MagicBlock **Private Ephemeral Rollups (PERs)**, **Ephemeral Rollups** account delegation, and **Private Payments** for settlement. Individual tips and cover charges stay inside the TEE. [MagicBlock PER authorization](https://docs.magicblock.gg/pages/private-ephemeral-rollups-pers/introduction/authorization) · [MagicBlock Private Payments](https://docs.magicblock.gg/pages/ephemeral-spl-token/private-payments)
+Built for MagicBlock Blitz v10 · Entertainment Finance · Solana devnet. Indium uses MagicBlock **Private Ephemeral Rollups (PERs)**, **Ephemeral Rollups** account delegation, and **Private Payments** for settlement. Individual tips and cover charges stay inside the TEE. [MagicBlock PER authorization](https://docs.magicblock.gg/pages/private-ephemeral-rollups-pers/introduction/authorization) · [MagicBlock Private Payments](https://docs.magicblock.gg/pages/ephemeral-spl-token/private-payments)
 
 ## Devnet proof
 
@@ -22,7 +22,7 @@ Program ID `38i7ZC4XLM8CWaaRfyyBjqRojmwQEwodGDQRcJmrCW7W` · [Solana Explorer](h
 
 1. The host opens a set for one viewer, who funds the show vault with one public $10 Circle devnet USDC deposit. The host delegates the set and the tab to the devnet TEE and installs private permissions for the two wallets.
 2. The viewer pays $3 cover and picks $1, $2, or $5 tips. Each spend updates the tab and the running total inside the PER. The host reads the receipts after signing a TEE challenge. The overlay receives event labels.
-3. The host closes the set. Greenroom clears the journal before committing and undelegating. The settlement transaction refunds the balance and queues the aggregate pot through MagicBlock Private Payments to a stealth handle.
+3. The host closes the set. Indium clears the journal before committing and undelegating. The settlement transaction refunds the balance and queues the aggregate pot through MagicBlock Private Payments to a stealth handle.
 
 ## Set up and run locally
 
@@ -49,7 +49,7 @@ npm run check
 npm run build
 ```
 
-The on-chain program uses Anchor 0.32 and MagicBlock’s Rust SDK. Build the SBF binary with `cargo build-sbf --tools-version v1.58 --sbf-out-dir target/deploy`. A new deployment under a different program keypair requires updating the IDs in `Anchor.toml`, `programs/greenroom/src/lib.rs`, and `lib/chain.ts`. Run the demo against the deployed ID.
+Indium uses the deployed `greenroom` program and its existing devnet accounts. The program uses Anchor 0.32 and MagicBlock’s Rust SDK. Build the SBF binary with `cargo build-sbf --tools-version v1.58 --sbf-out-dir target/deploy`. A new deployment under a different program keypair requires updating the IDs in `Anchor.toml`, `programs/greenroom/src/lib.rs`, and `lib/chain.ts`. Run the demo against the deployed ID.
 
 If a replay pauses after confirmed delegation and before the first spend, run it with the same three keypairs and set `GREENROOM_DEMO_RESUME` to a local JSON file containing the printed `set` and a `transactions` map with `stealthSetup`, `stealthUpdate`, `create`, `deposit`, and `delegation`.
 

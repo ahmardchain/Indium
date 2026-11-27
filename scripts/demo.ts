@@ -46,7 +46,7 @@ async function main() {
     base.getAccountInfo(PROGRAM), base.getBalance(host.publicKey), base.getBalance(viewer.publicKey),
     tokenBalance(base, viewer.publicKey), tokenBalance(base, recipient.publicKey),
   ]);
-  assert(program?.executable, `Greenroom program ${PROGRAM} is missing from Solana devnet`);
+  assert(program?.executable, `Indium's Solana devnet program ${PROGRAM} is unavailable`);
   assert(hostSol >= 20_000_000, `Fund the host with devnet SOL: ${host.publicKey}`);
   assert(viewerSol >= 100_000, `Fund the viewer with devnet SOL: ${viewer.publicKey}`);
   const viewerBefore = checkpoint ? viewerBalance + DEPOSIT : viewerBalance;
